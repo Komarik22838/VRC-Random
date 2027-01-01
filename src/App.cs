@@ -188,7 +188,25 @@ partial class VrcApp {
   }
   Txt("badge").Text=p.Categories.Count==0?"Без фильтра категорий":"По выбранным категориям";
  }
+ bool descriptionExpanded;
+ void FitDescription(){
+  var label=Txt("description");
+  if(label.ActualWidth<=0)return;
+  var probe=new TextBlock{Text=label.Text,FontFamily=label.FontFamily,FontSize=label.FontSize,TextWrapping=TextWrapping.Wrap,LineHeight=20,LineStackingStrategy=LineStackingStrategy.BlockLineHeight};
+  probe.Measure(new Size(label.ActualWidth,double.PositiveInfinity));
+  B("descriptionMore").Visibility=probe.DesiredSize.Height>40?Visibility.Visible:Visibility.Collapsed;
+ }
+ void ShowDescription(string value){
+  descriptionExpanded=false;
+  B("descriptionMore").Content="Читать полностью";
+  B("descriptionMore").Visibility=Visibility.Collapsed;
+  Txt("description").MaxHeight=40;
+  Txt("description").Text=(value??"").Trim();
+  Find<StackPanel>("descriptionPanel").Visibility=Txt("description").Text.Length==0?Visibility.Collapsed:Visibility.Visible;
+  FitDescription();
+ }
  void Card(World w){
+  ShowDescription(w.Description);
   current=w;Buttons();
   Txt("title").Text=w.Name==w.Id?"Загружаем карточку…":w.Name;Txt("author").Text=w.Author;
   Txt("favorites").Text=w.Faves.HasValue?w.Faves.Value.ToString("N0"):"Нет данных";
@@ -197,7 +215,7 @@ partial class VrcApp {
  }
  async void Picture(World w){
   try{
-   if(w.Name==w.Id&&w.Row>=0){
+   if(w.Name==w.Id||String.IsNullOrWhiteSpace(w.Description)){
     await Data.Describe(w);
     if(current!=w)return;
     Card(w);if(w.Name==w.Id)Txt("title").Text=w.Id;else Save();
@@ -272,6 +290,12 @@ partial class VrcApp {
    Block(p.History.FirstOrDefault(x=>x.Id==id)??new World{Id=id,Name=id});field.Clear();Note("Мир в чёрном списке.");Rows();Buttons();Save();
   };
   B("clear").Click+=(s,e)=>{if(MessageBox.Show(win,"Очистить историю? Чёрный список сохранится.","VRC Random",MessageBoxButton.YesNo,MessageBoxImage.Question)==MessageBoxResult.Yes){p.History.Clear();Rows();Save();}};
+  Txt("description").SizeChanged+=(s,e)=>{if(e.WidthChanged)FitDescription();};
+  B("descriptionMore").Click+=(s,e)=>{
+   descriptionExpanded=!descriptionExpanded;
+   Txt("description").MaxHeight=descriptionExpanded?double.PositiveInfinity:40;
+   B("descriptionMore").Content=descriptionExpanded?"Свернуть":"Читать полностью";
+  };
   B("roll").Click+=async(s,e)=>await Roll();
   Tab(0);Sync();Status();Buttons();
   win.Title="VRC Random "+ProgramUpdate.Current.ToString(3);
@@ -395,6 +419,17 @@ partial class VrcApp {
    CategoriesForRoll(new World{Mask=0});
    if(chips.Children.Count!=1)throw new Exception("stale tags");
    Sync();CategoriesForRoll(w);Card(w);
+   if(Find<StackPanel>("descriptionPanel").Visibility!=Visibility.Collapsed)throw new Exception("empty description");
+   w.Description="Первая строка\nВторая строка\nТретья строка";
+   Card(w);
+   var host=(FrameworkElement)win.Content;
+   host.Measure(new Size(650,750));host.Arrange(new Rect(0,0,650,750));host.UpdateLayout();
+   if(B("descriptionMore").Visibility!=Visibility.Visible)throw new Exception("long description button");
+   B("descriptionMore").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   if(!double.IsPositiveInfinity(Txt("description").MaxHeight))throw new Exception("expand");
+   w.Description="Осмотри комнату, найди спрятанные подсказки и попробуй открыть дверь.";
+   Card(w);
+   if(Txt("description").Text!=w.Description||Txt("description").MaxHeight!=40)throw new Exception("description reset");
    if(Txt("installed").Text!=ProgramUpdate.Current.ToString(3)||B("updateApp")==B("more"))throw new Exception("version UI");
    ShowVersion(new Version(1,11,0,0));
    if(B("updateApp").Background!=Brushes.White || B("updateApp").Foreground!=Brushes.Black)throw new Exception("highlight");
@@ -432,6 +467,8 @@ partial class VrcApp {
  }
 #endif
 }
+
+
 
 
 

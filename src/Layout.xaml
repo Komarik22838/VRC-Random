@@ -73,6 +73,10 @@
 <TextBlock x:Name="title" Text="Куда отправимся?" FontSize="25" FontWeight="SemiBold" Margin="0,15,0,3" MaxHeight="70" TextTrimming="CharacterEllipsis"/>
 <TextBlock x:Name="author" Style="{StaticResource dim}" Text="Поиск за всё время. Сними фильтры для выбора из всего каталога ПК."/>
 <WrapPanel x:Name="resultTags" Margin="0,8,0,0"/>
+<StackPanel x:Name="descriptionPanel" Visibility="Collapsed" Margin="0,5,0,4">
+ <TextBlock x:Name="description" Foreground="#D6D6DD" FontSize="14" LineHeight="20" LineStackingStrategy="BlockLineHeight" MaxHeight="40" TextTrimming="CharacterEllipsis" TextWrapping="Wrap"/>
+ <Button x:Name="descriptionMore" Visibility="Collapsed" FontSize="12" Foreground="#C3C3CD" Background="Transparent" Padding="0,4" HorizontalAlignment="Left" Content="Читать полностью"/>
+</StackPanel>
 <UniformGrid Columns="2" Margin="0,7,0,10">
 <Border Background="#161619" CornerRadius="10" Padding="14,10" Margin="0,0,4,0"><StackPanel><TextBlock Style="{StaticResource dim}" Text="В избранном"/><TextBlock x:Name="favorites" FontSize="18" FontWeight="SemiBold" Text="—"/></StackPanel></Border>
 <Border Background="#161619" CornerRadius="10" Padding="14,10" Margin="4,0,0,0"><StackPanel><TextBlock Style="{StaticResource dim}" Text="Размер мира"/><TextBlock x:Name="size" FontSize="18" FontWeight="SemiBold" Text="—"/></StackPanel></Border>
@@ -96,6 +100,7 @@
 <StackPanel x:Name="page2" Visibility="Collapsed"><Button x:Name="clear" Content="Очистить историю"/><TextBlock Style="{StaticResource dim}" Margin="0,12" Text="Здесь сохраняются все выпавшие миры, даже если ты не нажал Join."/><StackPanel x:Name="history"/></StackPanel>
 <StackPanel x:Name="page3" Visibility="Collapsed"><TextBlock Text="Ссылка VRChat, VRClist или ID вида wrld_…" Margin="0,0,0,10"/><DockPanel Margin="0,0,0,16"><Button x:Name="add" DockPanel.Dock="Right" Margin="8,0,0,0" Content="Добавить"/><TextBox x:Name="manual" MaxLength="512"/></DockPanel><StackPanel x:Name="blacklist"/></StackPanel>
 </Grid></ScrollViewer></DockPanel></Window>
+
 
 
 

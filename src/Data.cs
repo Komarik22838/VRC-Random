@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 
 public class World {
  public string Id,Name,Author,Image,Tags,Published;
+ [ScriptIgnore] public string Description;
  public long? Faves;
  public int Row=-1,Mask=-1;
  public double? Size;
@@ -59,7 +60,7 @@ public static partial class Data {
    Func<string,string> get=k=>row.ContainsKey(k)?Convert.ToString(row[k],CultureInfo.InvariantCulture):"";
    string id=IdOf(get("world_id"));
    if(id==null||get("deleted")=="1"||!get("unityPackages").Contains("standalonewindows"))continue;
-   World w=new World{Published=get("publicationDate"),Id=id,Name=get("name"),Author=get("authorName"),Image=get("thumbnailImageUrl"),Tags=get("tags").ToLowerInvariant().Replace("author_tag_","")};
+   World w=new World{Description=get("description").Trim(),Published=get("publicationDate"),Id=id,Name=get("name"),Author=get("authorName"),Image=get("thumbnailImageUrl"),Tags=get("tags").ToLowerInvariant().Replace("author_tag_","")};
    long n;double mb;
    if(long.TryParse(get("vrchat_faves"),out n)&&n>=0)w.Faves=n;
    if(double.TryParse(get("filesize_mb"),NumberStyles.Float,CultureInfo.InvariantCulture,out mb)&&mb>0)w.Size=mb;
@@ -83,6 +84,7 @@ public static partial class Data {
   if(table.TryGetValue(w.Id,out old)){
    if(old.Row>=0){
     if(String.IsNullOrEmpty(old.Name)||old.Name==old.Id){old.Name=w.Name;old.Author=w.Author;old.Image=w.Image;}
+    if(!String.IsNullOrWhiteSpace(w.Description))old.Description=w.Description;
     return false;
    }
    if(!overwrite)return false;
@@ -217,6 +219,7 @@ public static partial class Data {
   if(File.Exists(file)) File.Replace(file+".tmp",file,file+".bak");else File.Move(file+".tmp",file);
  }
 }
+
 
 
 

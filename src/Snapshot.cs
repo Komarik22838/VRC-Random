@@ -34,7 +34,7 @@ public static partial class Data {
  }
  static readonly HttpClient details=new HttpClient(new HttpClientHandler{UseCookies=false,AllowAutoRedirect=false}){Timeout=TimeSpan.FromSeconds(6),MaxResponseContentBufferSize=1048576};
  public static async Task Describe(World w){
-  if(w.Row<0||w.Name!=w.Id)return;
+  if(w.Name!=w.Id&&!String.IsNullOrWhiteSpace(w.Description))return;
   try{
    string body=Json().Serialize(new {world_id=w.Id});
    using(var resp=await details.PostAsync("https://api.vrclist.com/worlds/id-convert",new StringContent(body,Encoding.UTF8,"application/json"))){
@@ -44,11 +44,13 @@ public static partial class Data {
     if(obj.ContainsKey("id")&&long.TryParse(Convert.ToString(obj["id"]),out id)&&id>0){
      var full=await FromVrcList(id.ToString());
      if(full!=null&&full.Id==w.Id){
-      w.Name=full.Name;w.Author=full.Author;w.Image=full.Image;return;
+      w.Name=full.Name;w.Author=full.Author;w.Image=full.Image;
+      if(!String.IsNullOrWhiteSpace(full.Description)){w.Description=full.Description;return;}
      }
     }
    }
   }catch{}
+  if(w.Row<0)return;
   // A changed snapshot can shift the row. Accept a title only when its UUID matches.
   try{
    var raw=await details.GetByteArrayAsync("https://worldsearch.hiina.space/data/meta/"+(w.Row/32)+".bin?v="+Version);
@@ -58,12 +60,16 @@ public static partial class Data {
     var m=Json().Deserialize<Dictionary<string,object>>(sr.ReadToEnd());
     int i=w.Row%32;
     if("wrld_"+((System.Collections.IList)m["id"])[i]==w.Id){
-     w.Name=Convert.ToString(((System.Collections.IList)m["n"])[i]);
-     w.Author=Convert.ToString(((System.Collections.IList)m["an"])[i]);
+     if(w.Name==w.Id){
+      w.Name=Convert.ToString(((System.Collections.IList)m["n"])[i]);
+      w.Author=Convert.ToString(((System.Collections.IList)m["an"])[i]);
+     }
+     w.Description=Convert.ToString(((System.Collections.IList)m["d"])[i]).Trim();
     }
    }
   }catch{}
  }
 }
+
 
 
