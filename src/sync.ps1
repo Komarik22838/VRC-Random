@@ -5,7 +5,7 @@ $root=Split-Path $PSScriptRoot
 $repo='repos/Komarik22838/VRC-Random'
 $gh=(Get-Command gh.exe -ErrorAction SilentlyContinue).Source
 if(!$gh){$gh=Join-Path $env:ProgramFiles 'GitHub CLI\gh.exe'}
-$files=@('App.cs','Data.cs','Snapshot.cs','Update.cs','UpdateTests.cs','ProgramUpdate.cs','public.xml','publish.ps1','sync.ps1','Layout.xaml','build.ps1','README.txt','search.json','catalog.gz','links.gz')
+$files=@('App.cs','Translate.cs','Data.cs','Snapshot.cs','Update.cs','UpdateTests.cs','ProgramUpdate.cs','public.xml','publish.ps1','sync.ps1','Layout.xaml','build.ps1','README.txt','search.json','catalog.gz','links.gz')
 function Invoke-RepoApi($path,$body=$null,$method='POST'){
  if($null -eq $body){$json=& $gh api "$repo/$path"}
  else{$json=$body | ConvertTo-Json -Compress -Depth 12 | & $gh api "$repo/$path" --method $method --input -}
@@ -64,3 +64,4 @@ $commit=Invoke-RepoApi 'git/commits' @{message="VRC Random $($v.ToString(3))";tr
 $ref=Invoke-RepoApi 'git/refs/heads/main' @{sha=$commit.sha;force=$false} 'PATCH'
 if($ref.object.sha -ne $commit.sha){throw 'Branch verification failed'}
 Write-Host "Published $($commit.html_url)"
+

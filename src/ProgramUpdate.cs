@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Threading;
-[assembly:AssemblyVersion("1.10.7.0")]
-[assembly:AssemblyFileVersion("1.10.7.0")]
+[assembly:AssemblyVersion("1.10.8.0")]
+[assembly:AssemblyFileVersion("1.10.8.0")]
 [assembly:AssemblyProduct("VRC Random")]
 static class ProgramUpdate{
  const string Origin="https://raw.githubusercontent.com/Komarik22838/VRC-Random/main/";
@@ -194,6 +194,7 @@ partial class VrcApp {
   }
  }
 }
+
 
 
 

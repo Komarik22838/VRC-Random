@@ -26,6 +26,7 @@ public class Prefs {
  // Versions up to 1.4 stored the selected button index.
  public int Limit { set { int[] legacy={0,50,100,200,300,500}; MaxSizeMb=value>=0&&value<legacy.Length?legacy[value]:0; } }
  public long Min=0;
+ public string Language="ru";
  public bool Unique=true;
  public List<int> Categories=new List<int>(),ExcludedCategories=new List<int>();
  public List<World> History=new List<World>(), Blocked=new List<World>();
@@ -219,6 +220,7 @@ public static partial class Data {
   if(File.Exists(file)) File.Replace(file+".tmp",file,file+".bak");else File.Move(file+".tmp",file);
  }
 }
+
 
 
 

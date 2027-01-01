@@ -202,12 +202,12 @@ partial class VrcApp {
   B("descriptionMore").Visibility=Visibility.Collapsed;
   Txt("description").MaxHeight=40;
   Txt("description").Text=(value??"").Trim();
+  Find<Border>("hero").Height=Txt("description").Text.Length==0?167:126;
   Find<StackPanel>("descriptionPanel").Visibility=Txt("description").Text.Length==0?Visibility.Collapsed:Visibility.Visible;
   FitDescription();
  }
  void Card(World w){
-  ShowDescription(w.Description);
-  current=w;Buttons();
+  current=w;Buttons();TranslateCard(w);
   Txt("title").Text=w.Name==w.Id?"Загружаем карточку…":w.Name;Txt("author").Text=w.Author;
   Txt("favorites").Text=w.Faves.HasValue?w.Faves.Value.ToString("N0"):"Нет данных";
   Txt("size").Text=w.Size.HasValue?w.Size.Value.ToString("0.#")+" МБ":"Нет данных";
@@ -258,6 +258,7 @@ partial class VrcApp {
    try{p=Data.Json().Deserialize<Prefs>(File.ReadAllText(file));}
    catch{p=Data.Json().Deserialize<Prefs>(File.ReadAllText(file+".bak"));}
   }
+  InitLanguages();
   for(int j=0;j<4;j++){int i=j;B("tab"+j).Click+=(s,e)=>Tab(i);}
   for(int j=0;j<Data.Names.Length;j++){
    int i=j;var c=new CheckBox{Content=Data.Names[i],Style=(Style)win.FindResource("category")};
@@ -429,6 +430,11 @@ partial class VrcApp {
    if(!double.IsPositiveInfinity(Txt("description").MaxHeight))throw new Exception("expand");
    w.Description="Осмотри комнату, найди спрятанные подсказки и попробуй открыть дверь.";
    Card(w);
+   B("en").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   if(Data.Json().Deserialize<Prefs>(File.ReadAllText(file)).Language!="en")throw new Exception("language persistence");
+   B("original").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   if(p.Language!="original"||Txt("description").Text!=w.Description)throw new Exception("original");
+   B("ru").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
    if(Txt("description").Text!=w.Description||Txt("description").MaxHeight!=40)throw new Exception("description reset");
    if(Txt("installed").Text!=ProgramUpdate.Current.ToString(3)||B("updateApp")==B("more"))throw new Exception("version UI");
    ShowVersion(new Version(1,11,0,0));
@@ -467,6 +473,9 @@ partial class VrcApp {
  }
 #endif
 }
+
+
+
 
 
 

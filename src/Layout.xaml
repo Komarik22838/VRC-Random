@@ -59,7 +59,7 @@
 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="scroll">
 <Grid>
 <StackPanel x:Name="page0">
-<Border Background="#141416" CornerRadius="16" Height="167" ClipToBounds="True"><Grid>
+<Border x:Name="hero" Background="#141416" CornerRadius="16" Height="167" ClipToBounds="True"><Grid>
 <Viewbox Stretch="UniformToFill"><Canvas Width="600" Height="167" ClipToBounds="True">
 <Ellipse Width="180" Height="180" Canvas.Left="210" Canvas.Top="31"><Ellipse.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0.2,1"><GradientStop Color="#FAFAFA"/><GradientStop Color="#67676E" Offset="1"/></LinearGradientBrush></Ellipse.Fill></Ellipse>
 <Path Fill="#49494F" Data="M0,150 L72,115 88,119 130,97 155,114 162,111 213,144 225,136 290,161 345,123 351,126 430,88 458,102 485,92 540,115 600,80 V238 H0Z"/>
@@ -75,7 +75,14 @@
 <WrapPanel x:Name="resultTags" Margin="0,8,0,0"/>
 <StackPanel x:Name="descriptionPanel" Visibility="Collapsed" Margin="0,5,0,4">
  <TextBlock x:Name="description" Foreground="#D6D6DD" FontSize="14" LineHeight="20" LineStackingStrategy="BlockLineHeight" MaxHeight="40" TextTrimming="CharacterEllipsis" TextWrapping="Wrap"/>
- <Button x:Name="descriptionMore" Visibility="Collapsed" FontSize="12" Foreground="#C3C3CD" Background="Transparent" Padding="0,4" HorizontalAlignment="Left" Content="Читать полностью"/>
+ <WrapPanel Margin="0,6,0,0">
+  <Button x:Name="original" Content="Оригинал" FontSize="12" Padding="10,4" Margin="0,0,5,0" ToolTip="Показывать исходный текст без запроса к Google"/>
+  <Button x:Name="ru" Content="Русский" FontSize="12" Padding="10,4" Margin="0,0,5,0" ToolTip="Переводить описания через Google Translate"/>
+  <Button x:Name="en" Content="English" FontSize="12" Padding="10,4" Margin="0,0,10,0" ToolTip="Переводить описания через Google Translate"/>
+ <Button x:Name="descriptionMore" Visibility="Collapsed" FontSize="12" Foreground="#C3C3CD" Background="Transparent" Padding="0,4" Margin="0,0,10,0" HorizontalAlignment="Left" Content="Читать полностью"/>
+  <TextBlock x:Name="translateStatus" FontSize="12" VerticalAlignment="Center" Foreground="#BBBBCA"/>
+ </WrapPanel>
+
 </StackPanel>
 <UniformGrid Columns="2" Margin="0,7,0,10">
 <Border Background="#161619" CornerRadius="10" Padding="14,10" Margin="0,0,4,0"><StackPanel><TextBlock Style="{StaticResource dim}" Text="В избранном"/><TextBlock x:Name="favorites" FontSize="18" FontWeight="SemiBold" Text="—"/></StackPanel></Border>
@@ -100,6 +107,8 @@
 <StackPanel x:Name="page2" Visibility="Collapsed"><Button x:Name="clear" Content="Очистить историю"/><TextBlock Style="{StaticResource dim}" Margin="0,12" Text="Здесь сохраняются все выпавшие миры, даже если ты не нажал Join."/><StackPanel x:Name="history"/></StackPanel>
 <StackPanel x:Name="page3" Visibility="Collapsed"><TextBlock Text="Ссылка VRChat, VRClist или ID вида wrld_…" Margin="0,0,0,10"/><DockPanel Margin="0,0,0,16"><Button x:Name="add" DockPanel.Dock="Right" Margin="8,0,0,0" Content="Добавить"/><TextBox x:Name="manual" MaxLength="512"/></DockPanel><StackPanel x:Name="blacklist"/></StackPanel>
 </Grid></ScrollViewer></DockPanel></Window>
+
+
 
 
 
